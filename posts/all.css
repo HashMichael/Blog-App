@@ -1,0 +1,182 @@
+/* GLOBAL STYLES */
+body {
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 
+               'Lucida Grande', 'Lucida Sans Unicode', 
+               Geneva, Verdana, sans-serif;
+  background: url(../assets/images/white.png) no-repeat center center fixed;
+  background-size: cover;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 900px;
+  margin: 80px auto 40px;
+  padding: 0 20px;
+}
+
+/* HEADINGS */
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 2rem;
+  color: #222;
+}
+
+/* LINK RESET */
+.a {
+  text-decoration: none;
+}
+
+/* POST CARD */
+.post-card {
+  background: #fff;
+  border-radius: 12px;
+  max-width: 650px;
+  margin: 0 auto 30px;
+  padding: 25px 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.post-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+.post-card h2 {
+  margin-top: 0;
+  color: #333;
+  font-size: 1.5rem;
+}
+
+.post-card p {
+  color: #444;
+  line-height: 1.6;
+  font-size: 1rem;
+  margin-top: 10px;
+}
+
+/* MEDIA STYLING */
+.post-card img,
+.post-card video {
+  width: 100%;
+  max-height: 400px;
+  border-radius: 10px;
+  margin-top: 15px;
+  object-fit: cover;
+  display: block;
+}
+
+/* BUTTONS (shared styles for reuse) */
+.btn {
+  display: inline-block;
+  margin-top: 15px;
+  background: #000;
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  transition: background 0.3s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #343535;
+  transform: translateY(-2px);
+}
+
+/* INDIVIDUAL BUTTONS */
+.read-more {
+  text-decoration: none;
+  color: #fff;
+  background-color: #000;
+  padding: 7px 10px;
+  position: relative;
+  top: 10px;
+}
+
+.read-more:hover {
+  background: #323333;
+}
+
+.edit-btn {
+  background: #28a745;
+  text-decoration: none;
+  color: #fff;
+  padding: 7px 10px;
+  position: relative;
+  top: 10px;
+}
+
+.edit-btn:hover {
+  background: #1e7e34;
+}
+
+.delete-btn {
+  background: #dc3545;
+  text-decoration: none;
+  color: #fff;
+  padding: 7px 10px;
+  position: relative;
+  top: 10px;
+}
+
+.delete-btn:hover {
+  background: #a71d2a;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+  .container {
+    margin: 60px auto 30px;
+    padding: 0 15px;
+  }
+
+  .post-card {
+    padding: 20px 15px;
+  }
+
+  .post-card h2 {
+    font-size: 1.3rem;
+  }
+
+  .post-card p {
+    font-size: 0.95rem;
+  }
+
+  .post-card img,
+  .post-card video {
+    max-height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .post-card {
+    padding: 15px 12px;
+  }
+
+  .post-card h2 {
+    font-size: 1.1rem;
+  }
+
+  .post-card p {
+    font-size: 0.9rem;
+  }
+
+  .btn {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+  }
+
+  .post-card img,
+  .post-card video {
+    max-height: 220px;
+  }
+}

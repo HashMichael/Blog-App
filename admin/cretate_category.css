@@ -1,0 +1,188 @@
+:root {
+    --color--: #000;
+    --hover--: #49494900;
+    --background--: #fff;
+    --font--: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 
+              'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    --bold--: bold;
+    --lighter--: lighter;
+    --transition--: transform 0.4s ease-in-out;
+    --transform--: translateY(-5px);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: url(../assests/images/white.png);
+    background-size: 500% 500%;
+    display: flex;
+    flex-direction: column;
+    min-height: 50vh;
+    justify-content: center;
+    align-items: center;
+    animation: gradientBg 20s ease infinite;
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+.cate-container {
+    width: 100%;
+    max-width: 400px; /* keeps it nice on larger screens */
+    padding: 20px;
+    border-radius: 20px;
+    background: transparent;
+    border: 1px solid transparent;
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 25px 35px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+
+.cate-container .h1 {
+    color: var(--color--);
+    font-size: 1.4rem;
+    font-family: var(--font--);
+    font-weight: var(--bold--);
+    text-align: center;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.cate-form {
+    width: 100%;
+    max-width: 350px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.label {
+    font-family: var(--font--);
+    font-weight: var(--bold--);
+    color: var(--color--);
+    display: block;
+    margin-bottom: 5px;
+}
+
+.input1 {
+    width: 100%;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    outline: none;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.input1::placeholder {
+    font-family: var(--font--);
+    font-weight: var(--lighter--);
+}
+
+.input2 {
+    width: 100%;
+    padding: 10px 20px;
+    background-color: var(--color--);
+    color: var(--background--);
+    font-family: var(--font--);
+    font-weight: var(--bold--);
+    border: 1px solid transparent;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.input2:hover {
+    background-color: #333;
+}
+
+.cate-list {
+    width: 100%;
+    max-width: 350px;
+    margin: 30px auto 0;
+    padding: 20px;
+}
+
+.h2 {
+    color: var(--color--);
+    font-size: 1.2rem;
+    font-family: var(--font--);
+    font-weight: var(--bold--);
+    text-align: center;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    text-decoration: underline;
+}
+
+.cate-list .ul {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* ✅ 2 columns on larger screens */
+    gap: 15px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+/* ✅ Responsiveness */
+@media (max-width: 768px) {
+    .cate-container {
+        max-width: 90%;
+        padding: 15px;
+    }
+
+    .cate-form {
+        max-width: 100%;
+        padding: 15px;
+    }
+
+    .input2 {
+        font-size: 0.9rem;
+        padding: 8px 16px;
+    }
+
+    .h1, .h2 {
+        font-size: 1.1rem;
+    }
+
+    /* 🔽 Switch to single column on tablet */
+    .cate-list .ul {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .cate-container {
+        border-radius: 10px;
+        padding: 10px;
+    }
+
+    .input1, .input2 {
+        font-size: 0.9rem;
+        padding: 10px 15px;
+    }
+
+    .cate-list .ul {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Background Animation */
+@keyframes gradientBg {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}

@@ -1,0 +1,99 @@
+:root {
+    --color--: #000;
+    --hover--: #49494900;
+    --background--: #fff;
+    --font--: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    --bold--: bold;
+    --lighter--: lighter;
+    --transition--: transform 0.4s ease-in-out;
+    --transform--: translateY(-5px);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: url(../assests/images/white.png);
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.category-container {
+    text-align: center;
+    width: 100%;
+    max-width: 600px; /* prevent it from stretching too wide on big screens */
+}
+
+.category-container h1 {
+    font-family: var(--font--);
+    font-weight: var(--bold--);
+    font-size: 2rem;
+}
+
+.category-container ul {
+    width: 100%;
+    background-color: var(--background--);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 10px 20px 30px rgba(0, 0, 0, 0.1);
+    list-style: none;
+    padding: 30px;
+    margin-top: 40px;
+    border-radius: 10px;
+}
+
+.category-container ul li a {
+    text-decoration: none;
+    color: var(--color--);
+    font-family: var(--font--);
+    font-weight: var(--bold--);
+    line-height: 40px;
+    display: block;
+    transition: 0.3s ease;
+}
+
+.category-container ul li a:hover {
+    transform: var(--transform--);
+    color: #504c4c;
+}
+
+/* 🔹 Responsive adjustments */
+@media (max-width: 768px) {
+    .category-container h1 {
+        font-size: 1.5rem;
+    }
+
+    .category-container ul {
+        padding: 20px;
+        margin-top: 30px;
+    }
+
+    .category-container ul li a {
+        font-size: 0.95rem;
+        line-height: 35px;
+    }
+}
+
+@media (max-width: 480px) {
+    .category-container h1 {
+        font-size: 1.2rem;
+    }
+
+    .category-container ul {
+        padding: 15px;
+        margin-top: 20px;
+    }
+
+    .category-container ul li a {
+        font-size: 0.9rem;
+        line-height: 30px;
+    }
+}

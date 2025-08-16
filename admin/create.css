@@ -1,0 +1,215 @@
+:root {
+    --color--: #000;
+    --hover--: #49494900;
+    --background--: #fff;
+    --font--: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    --bold--: bold;
+    --lighter--: lighter;
+    --transition--: transform 0.4s ease-in-out;
+    --transform--: translateY(-5px);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: url(../assests/images/white.png);
+    background-size: 500% 500%;
+    display: flex;
+    flex-direction: column;
+    min-height: 50vh;
+    justify-content: center;
+    align-items: center;
+    animation: gradientBg 20s ease infinite;
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+.create-container {
+    width: 100%;
+    max-width: 800px;
+    padding: 20px;
+    border-radius: 20px;
+    background: transparent;
+    border: 1px solid transparent;
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 25px 35px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+    overflow: hidden;
+}
+
+.create-container h1 {
+    color: var(--color--);
+    font-size: 1.5rem;
+    font-family: var(--font--);
+    font-weight: var(--bold--);
+    text-align: center;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.post-form {
+    position: relative;
+    margin-bottom: 40px;
+    left: 0;
+    width: 100%;
+}
+
+.title, .category, .content {
+    margin-top: 20px;
+    width: 100%;
+}
+
+.title label,
+.category label,
+.content label {
+    display: block;
+    margin-bottom: 5px;
+    font-family: var(--font--);
+    font-weight: var(--bold--);
+}
+
+.title input,
+.content textarea {
+    width: 100%;
+    max-width: 100%;
+    padding: 12px 15px;
+    outline: none;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: var(--font--);
+}
+
+.category select {
+    width: 60%;
+    max-width: 100%;
+    padding: 8px 15px;
+    text-align: center;
+    outline: none;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.add-category-btn {
+    display: inline-block;
+    margin-left: 10px;
+    margin-top: 10px;
+    padding: 6px 14px;
+    background-color: var(--color--);
+    color: var(--background--);
+    font-family: var(--font--);
+    font-weight: var(--bold--);
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 0.9rem;
+}
+
+.content textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.image {
+    width: 100%;
+    min-height: 70px;
+    border: 1px dashed #ccc;
+    background-color: transparent;
+    margin-top: 10px;
+    text-align: center;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.image input {
+    width: 60%;
+    margin-top: 10px;
+}
+
+.sub input {
+    padding: 10px 30px;
+    background: var(--color--);
+    color: var(--background--);
+    border: 1px solid var(--color--);
+    font-family: var(--font--);
+    font-weight: var(--bold--);
+    border-radius: 20px;
+    margin-top: 20px;
+    display: block;
+    margin-left: auto;
+    cursor: pointer;
+}
+
+.sub input:hover {
+    opacity: 0.9;
+}
+
+@keyframes gradientBg {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* 🔹 Tablet (≤768px) */
+@media (max-width: 768px) {
+    .create-container {
+        padding: 15px;
+    }
+
+    .category select {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .add-category-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .image input {
+        width: 80%;
+    }
+
+    .sub input {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+
+/* 🔹 Mobile (≤480px) */
+@media (max-width: 480px) {
+    .create-container h1 {
+        font-size: 1.2rem;
+    }
+
+    .title input,
+    .content textarea,
+    .category select {
+        font-size: 0.9rem;
+        padding: 10px;
+    }
+
+    .add-category-btn {
+        font-size: 0.8rem;
+        padding: 8px;
+    }
+
+    .image input {
+        width: 100%;
+    }
+
+    .sub input {
+        font-size: 0.9rem;
+        padding: 8px 20px;
+    }
+}

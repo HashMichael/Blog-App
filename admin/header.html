@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Header</title>
+</head>
+<body>
+  <header class="header-container">
+    <nav class="nav">
+      <h1 class="logo">INSTABUM</h1>
+      <div class="menu-toggle" id="menu-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <ul class="ul" id="nav-links">
+        <li><a href="../posts/all.php">Home</a></li>
+        <li><a href="../admin/create_post.php">Create Post</a></li>
+        <li><a href="../admin/categories.php">Categories</a></li>
+        <li><a href="/posts/about.php">About</a></li>
+        <li><a href="/posts/contact.php">Contact</a></li>
+      </ul>
+    </nav>
+    <hr class="hr" />
+  </header>
+
+  <script>
+    const toggle = document.getElementById("menu-toggle");
+    const nav = document.getElementById("nav-links");
+
+    toggle.addEventListener("click", () => {
+      nav.classList.toggle("active");
+    });
+  </script>
+</body>
+</html>

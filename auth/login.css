@@ -1,0 +1,174 @@
+:root{
+    --color--: #000;
+    --hover--: #49494900;
+    --background--: #fff;
+    --font--: 'Lucida Sans','Lucida Sans Regular','Lucida Grande','Lucida Sans Unicode',Geneva,Verdana,sans-serif;
+    --bold--: 700;
+    --lighter--: 300;
+  
+    /* Extras for responsiveness/accessibility */
+    --radius: 20px;
+    --ring: 2px solid rgba(0,0,0,.2);
+  }
+  
+  /* Reset / base */
+  *,
+  *::before,
+  *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  * { margin: 0; padding: 0; }
+  
+  body {
+    min-height: 100dvh; /* better on mobile than 100vh */
+    display: grid;
+    place-items: center;
+    padding: clamp(16px, 3vw, 32px);
+    overflow-x: hidden;           /* prevent sideways scroll */
+    background: url(../assests/images/white.png);
+    background-size: 400% 400%;
+    animation: gradientBg 15s ease infinite;
+    font-family: var(--font--);
+  }
+  
+  /* Container */
+  .container{
+    width: min(100%, 420px);      /* fluid width with max */
+    padding: clamp(20px, 5vw, 40px);
+    border-radius: var(--radius);
+    background: rgba(255,255,255,0.55);
+    border: 1px solid rgba(0,0,0,0.05);
+    box-shadow: 0 25px 45px rgba(0,0,0,0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+  }
+  
+  /* Fallback if no backdrop-filter support */
+  @supports not ((backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px))) {
+    .container { background: rgba(255,255,255,0.85); }
+  }
+  
+  .container h1{
+    color: var(--color--);
+    font-weight: var(--bold--);
+    text-align: center;
+    letter-spacing: .5px;
+    margin-bottom: clamp(20px, 4vw, 32px);
+    text-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    font-size: clamp(1.1rem, .9rem + 1vw, 1.5rem);
+  }
+  
+  /* Form layout */
+  .form{
+    display: grid;
+    gap: clamp(14px, 2.5vw, 24px);
+  }
+  
+  /* Groups */
+  .user, .pass { display: grid; gap: 8px; }
+  .form .pass { margin-top: 0; }
+  
+  .user label, .pass label{
+    color: var(--color--);
+    font-weight: var(--bold--);
+    font-size: .95rem;
+  }
+  
+  /* Inputs */
+  .user input, .pass input{
+    width: 100%;
+    padding: 14px 16px;
+    background: transparent;
+    outline: none;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 1rem;
+  }
+  
+  .user input::placeholder, .pass input::placeholder{
+    font-weight: var(--lighter--);
+    opacity: .8;
+  }
+  
+  .user input:focus, .pass input:focus{
+    border-color: #999;
+    box-shadow: 0 0 0 var(--ring);
+  }
+  
+  /* Submit */
+  .login-butt { margin-top: 4px; }
+  
+  .login-butt input{
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 35px;
+    background-color: var(--color--);
+    border: 1px solid transparent;
+    color: var(--background--);
+    font-weight: var(--bold--);
+    transition: transform .25s ease, opacity .25s ease, background-color .25s ease;
+    cursor: pointer;
+  }
+  
+  .login-butt input:hover{
+    transform: translateY(-3px);
+    opacity: .95;
+  }
+  
+  .login-butt input:active{
+    transform: translateY(-1px);
+  }
+  
+  /* Links under form */
+  .form p{
+    justify-self: end;
+    margin-top: -4px;
+    color: #475ec4;
+    font-weight: var(--bold--);
+    font-size: .9rem;
+  }
+  
+  .container .p{
+    text-align: center;
+    font-weight: var(--bold--);
+    margin-top: 14px;
+    font-size: .95rem;
+  }
+  
+  .container a{
+    text-decoration: none;
+    color: #475ec4;
+  }
+  
+  /* Hover/focus for links */
+  .container a:hover { text-decoration: underline; }
+  .container a:focus-visible {
+    outline: var(--ring);
+    border-radius: 6px;
+  }
+  
+  /* Tablet tweaks */
+  @media (max-width: 768px){
+    body { padding: 20px; }
+    .container { width: min(100%, 460px); }
+  }
+  
+  /* Mobile tweaks */
+  @media (max-width: 480px){
+    .container { padding: 20px; border-radius: 16px; }
+    .user input, .pass input { padding: 12px 14px; }
+    .login-butt input { padding: 12px 16px; }
+    .form p { font-size: .85rem; }
+  }
+  
+  /* Respect reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    * { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; }
+  }
+  
+  /* Background animation */
+  @keyframes gradientBg{
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  

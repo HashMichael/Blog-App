@@ -1,0 +1,168 @@
+:root {
+    --color--: #000;
+    --hover--: #49494900;
+    --background--: #fff;
+    --font--: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    --bold--: bold;
+    --lighter--: lighter;
+    --transition--: transform 0.4s ease-in-out;
+    --transform--: translateY(-5px);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: url(../assests/images/white.png);
+    background-size: 500% 500%;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+.edit-container {
+    width: 500px;
+    max-width: 100%; /* ✅ Prevents overflow */
+    padding: 20px;
+    border-radius: 20px;
+    background: transparent;
+    border: 1px solid transparent;
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 25px 35px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+    overflow: hidden;
+    margin-top: 50px;
+}
+
+.edit-container h1 {
+    color: var(--color--);
+    font-size: 1.5rem;
+    font-family: var(--font--);
+    font-weight: var(--bold--);
+    text-align: center;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.edit-form {
+    text-align: center;
+    padding: 20px;
+}
+
+.input1,
+.text-area {
+    width: 100%;
+    padding: 15px 20px;
+    outline: none;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-family: var(--font--);
+    font-weight: var(--lighter--);
+    font-size: 1rem;
+}
+
+.text-area {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.image-container {
+    width: 100%;
+    min-height: 70px;
+    border: 1px dashed #ccc;
+    background-color: transparent;
+    margin: 15px auto;
+    text-align: center;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.image-container .input2 {
+    width: 60%;
+    margin-top: 15px;
+}
+
+.submit-btn {
+    padding: 10px 30px;
+    background: var(--color--);
+    color: var(--background--);
+    border: 1px solid var(--color--);
+    font-family: var(--font--);
+    font-weight: var(--bold--);
+    border-radius: 25px;
+    cursor: pointer;
+    transition: var(--transition--);
+    margin-top: 20px;
+    display: inline-block;
+}
+
+.submit-btn:hover {
+    transform: var(--transform--);
+    opacity: 0.9;
+}
+
+/* ✅ Responsiveness */
+
+/* Tablets */
+@media (max-width: 768px) {
+    .edit-container {
+        width: 90%;
+        padding: 15px;
+    }
+
+    .edit-form {
+        padding: 15px;
+    }
+
+    .input1,
+    .text-area {
+        font-size: 0.95rem;
+        padding: 12px 15px;
+    }
+
+    .image-container .input2 {
+        width: 80%;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 12px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .edit-container {
+        padding: 10px;
+        border-radius: 12px;
+    }
+
+    .edit-container h1 {
+        font-size: 1.2rem;
+    }
+
+    .input1,
+    .text-area {
+        font-size: 0.9rem;
+        padding: 10px 12px;
+    }
+
+    .image-container .input2 {
+        width: 100%;
+    }
+
+    .submit-btn {
+        font-size: 0.9rem;
+        padding: 10px;
+    }
+}

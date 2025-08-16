@@ -1,0 +1,116 @@
+:root {
+  --color--: #000;
+  --hover--: #49494900;
+  --background--: #fff;
+  --font--: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  --bold--: bold;
+  --lighter--: lighter;
+  --transition--: transform 0.4s ease-in-out;
+  --transform--: translateY(-5px);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.header-container {
+  width: 100%;
+  padding: 20px 40px;
+  background-color: transparent;
+  z-index: 1000;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+.logo {
+  font-family: var(--font--);
+  font-weight: var(--bold--);
+  transition: var(--transition--);
+}
+
+.logo:hover {
+  transform: translateX(-2px);
+}
+
+.ul {
+  display: flex;
+  gap: 30px;
+}
+
+.ul li {
+  list-style: none;
+}
+
+.ul li a {
+  text-decoration: none;
+  font-family: var(--font--);
+  font-weight: var(--bold--);
+  color: var(--color--);
+  transition: var(--transition--);
+}
+
+.ul li a:hover {
+  color: #504c4c;
+  transform: var(--transform--);
+}
+
+.hr {
+  width: 100%;
+  border: none;
+  border-top: 1px solid #ddd;
+  margin-top: 10px;
+}
+
+/* Hamburger menu button */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.menu-toggle span {
+  width: 25px;
+  height: 3px;
+  background: #000;
+  transition: 0.3s;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .ul {
+    flex-direction: column;
+    gap: 15px;
+    position: absolute;
+    top: 60px;
+    right: 0;
+    background: #fff;
+    padding: 0 20px;
+    border: 1px solid #ddd;
+    width: 200px;
+
+    /* animation trick */
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-in-out;
+  }
+
+  .ul.active {
+    max-height: 500px; /* enough height to fit menu */
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .hr{
+    display: none;
+  }
+}
